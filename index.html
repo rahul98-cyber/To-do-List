@@ -1,44 +1,79 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Interactive To-Do List</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FocusFlow | Todo App</title>
+  <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
 </head>
 <body>
+
   <main class="app">
     <header class="app-header">
-      <h1>To-Do List</h1>
-      <p class="subtitle">Stay organized — your tasks are saved automatically.</p>
+      <span class="tag">✦ PRODUCTIVITY SPACE</span>
+      <h1>Focus<span>Flow.</span></h1>
+      <p>Organize your day. Focus on what matters.</p>
     </header>
 
-    <form id="form" class="task-form" autocomplete="off">
-      <label for="text" class="sr-only">New task</label>
+    <section class="stats">
+      <div class="stat-card">
+        <span>Total Tasks</span>
+        <h2 id="total-count">0</h2>
+      </div>
+      <div class="stat-card">
+        <span>Completed</span>
+        <h2 id="completed-count">0</h2>
+      </div>
+      <div class="stat-card">
+        <span>Remaining</span>
+        <h2 id="remaining-count">0</h2>
+      </div>
+    </section>
+
+    <div class="progress-section">
+      <div class="progress-info">
+        <span>Daily Progress</span>
+        <span id="progress-percent">0%</span>
+      </div>
+      <div class="progress-track">
+        <div id="progress-bar"></div>
+      </div>
+    </div>
+
+    <form id="form" class="task-form">
       <input
         id="text"
         type="text"
-        placeholder="What needs to be done?"
+        placeholder="✦ What needs to be done?"
         maxlength="200"
-        aria-label="New task"
-      />
-      <button type="submit" class="btn-add">Add</button>
+        autocomplete="off"
+        required
+      >
+      <button type="submit" class="btn-add">+ Add Task</button>
     </form>
 
-    <section class="controls" aria-label="Task controls">
-      <p id="count" class="task-count">0 tasks left</p>
+    <section class="controls">
+      <p id="count">0 tasks left</p>
 
-      <div id="filters" class="filters" role="group" aria-label="Filter tasks">
-        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
-        <button type="button" class="filter-btn" data-filter="active" aria-pressed="false">Active</button>
-        <button type="button" class="filter-btn" data-filter="done" aria-pressed="false">Done</button>
+      <div id="filters" class="filters">
+        <button type="button" class="filter-btn active" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="active">Active</button>
+        <button type="button" class="filter-btn" data-filter="done">Completed</button>
       </div>
 
-      <button type="button" id="clear-completed" class="btn-clear">Clear completed</button>
+      <button type="button" id="clear-completed" class="btn-clear">
+        Clear completed
+      </button>
     </section>
 
-    <ul id="list" class="task-list" aria-live="polite"></ul>
+    <ul id="list" class="task-list"></ul>
+
+    <footer>
+      <p>Made with focus & consistency ✦</p>
+    </footer>
   </main>
+
 </body>
 </html>
