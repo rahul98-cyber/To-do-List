@@ -1,18 +1,119 @@
-.task-checkbox {
-  width: 1.1rem;
-  height: 1.1rem;
-  accent-color: var(--primary);
-  cursor: pointer;
-  flex-shrink: 0;
+
+/* =========================================
+   PROFESSIONAL TODO APP – TASK COMPONENTS
+========================================= */
+
+:root {
+  --primary: #6366f1;
+  --primary-hover: #4f46e5;
+  --danger: #ef4444;
+  --danger-bg: #fef2f2;
+  --done-text: #94a3b8;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --surface: #ffffff;
+  --surface-hover: #f8fafc;
+  --text: #1e293b;
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.07);
 }
+
+/* Task Item */
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 16px;
+  margin-bottom: 10px;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+
+  box-shadow: var(--shadow-sm);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
+
+  animation: taskAppear 0.3s ease both;
+}
+
+.task-item:hover {
+  transform: translateY(-2px);
+  border-color: #c7d2fe;
+  box-shadow: var(--shadow-md);
+}
+
+/* Checkbox */
+
+.task-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+
+  width: 21px;
+  height: 21px;
+  min-width: 21px;
+
+  border: 2px solid #cbd5e1;
+  border-radius: 6px;
+
+  background: #fff;
+  cursor: pointer;
+
+  display: grid;
+  place-items: center;
+
+  transition: all 0.2s ease;
+}
+
+.task-checkbox:hover {
+  border-color: var(--primary);
+  background: #eef2ff;
+}
+
+.task-checkbox:checked {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.task-checkbox:checked::after {
+  content: "✓";
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.task-checkbox:focus-visible {
+  outline: 3px solid rgba(99, 102, 241, 0.2);
+  outline-offset: 3px;
+}
+
+/* Task Text */
 
 .task-text {
   flex: 1;
   min-width: 0;
+
+  color: var(--text);
   font-size: 0.95rem;
-  line-height: 1.4;
+  font-weight: 500;
+  line-height: 1.5;
+
   word-break: break-word;
   cursor: pointer;
+
+  transition: color 0.2s ease;
+}
+
+/* Completed Task */
+
+.task-item.done {
+  background: #f8fafc;
+  border-color: #edf0f4;
 }
 
 .task-item.done .task-text {
@@ -20,39 +121,117 @@
   color: var(--done-text);
 }
 
+/* Delete Button */
+
 .btn-delete {
-  padding: 0.35rem 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 8px 12px;
+
   font-size: 0.8rem;
-  font-weight: 500;
+  font-weight: 600;
+
   color: var(--danger);
   background: transparent;
+
   border: 1px solid transparent;
-  border-radius: 6px;
+  border-radius: 8px;
+
   cursor: pointer;
   flex-shrink: 0;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+
+  transition: all 0.2s ease;
 }
 
 .btn-delete:hover {
+  color: #dc2626;
   background: var(--danger-bg);
   border-color: #fecaca;
 }
 
+.btn-delete:active {
+  transform: scale(0.95);
+}
+
+.btn-delete:focus-visible {
+  outline: 3px solid rgba(239, 68, 68, 0.2);
+  outline-offset: 2px;
+}
+
+/* Empty State */
+
 .empty-state {
-  text-align: center;
-  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 160px;
+  padding: 30px 20px;
+
   color: var(--muted);
   font-size: 0.9rem;
-  border: 1px dashed var(--border);
-  border-radius: 8px;
+  line-height: 1.6;
+  text-align: center;
+
+  background: #f8fafc;
+  border: 1.5px dashed #cbd5e1;
+  border-radius: 14px;
 }
+
+/* Animations */
+
+@keyframes taskAppear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
 
 @media (max-width: 480px) {
   .app {
     padding: 1.25rem;
   }
 
+  .task-item {
+    gap: 10px;
+    padding: 12px;
+    border-radius: 10px;
+  }
+
+  .task-text {
+    font-size: 0.9rem;
+  }
+
+  .btn-delete {
+    padding: 7px 9px;
+    font-size: 0.75rem;
+  }
+
   .controls {
     justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+/* Accessibility: Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .task-item,
+  .task-checkbox,
+  .task-text,
+  .btn-delete {
+    animation: none;
+    transition: none;
   }
 }
